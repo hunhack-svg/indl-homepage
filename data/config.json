@@ -1,0 +1,12 @@
+{
+  "telegram": {
+    "botToken": "",
+    "chatId": "",
+    "enabled": false
+  },
+  "tistory": {
+    "accessToken": "",
+    "blogName": "",
+    "enabled": false
+  }
+}

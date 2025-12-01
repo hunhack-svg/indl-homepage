@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDL Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="login-page" id="loginPage">
+        <div class="login-box">
+            <h1>IN<span>DL</span></h1>
+            <p>Admin Management System</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="admin-layout" id="adminLayout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>IN<span>DL</span></h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-menu">
+                <a class="menu-item active" data-section="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+                <a class="menu-item" data-section="inquiries">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Inquiries
+                </a>
+                <a class="menu-item" data-section="telegram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    Telegram Ads
+                </a>
+                <a class="menu-item" data-section="tistory">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Tistory Posts
+                </a>
+                <a class="menu-item" data-section="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </a>
+                <a class="menu-item" onclick="logout()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <div class="section active" id="dashboard">
+                <div class="top-bar">
+                    <h1>Dashboard</h1>
+                    <button class="btn btn-secondary" onclick="loadInquiries()">Refresh</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><h4>Total Inquiries</h4><div class="value primary" id="statTotal">0</div></div>
+                    <div class="stat-card"><h4>Pending</h4><div class="value" id="statPending">0</div></div>
+                    <div class="stat-card"><h4>Completed</h4><div class="value" id="statCompleted">0</div></div>
+                    <div class="stat-card"><h4>Today</h4><div class="value" id="statToday">0</div></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Recent Inquiries</h3></div>
+                    <table><thead><tr><th>Date</th><th>Name</th><th>Service</th><th>Status</th><th>Actions</th></tr></thead><tbody id="recentInquiries"></tbody></table>
+                </div>
+            </div>
+            
+            <div class="section" id="inquiries">
+                <div class="top-bar"><h1>Inquiries</h1><button class="btn btn-secondary" onclick="loadInquiries()">Refresh</button></div>
+                <div class="card">
+                    <table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Status</th><th>Actions</th></tr></thead><tbody id="allInquiries"></tbody></table>
+                </div>
+            </div>
+            
+            <div class="section" id="telegram">
+                <div class="top-bar"><h1>Telegram Advertising</h1></div>
+                <div class="card">
+                    <div class="card-header"><h3>Send Message</h3></div>
+                    <form id="telegramForm">
+                        <div class="template-grid">
+                            <div class="template-card" data-template="promo"><h4>Promotion</h4><p>Service promotion</p></div>
+                            <div class="template-card" data-template="news"><h4>News</h4><p>Company news</p></div>
+                            <div class="template-card" data-template="event"><h4>Event</h4><p>Event announcement</p></div>
+                            <div class="template-card" data-template="custom"><h4>Custom</h4><p>Custom message</p></div>
+                        </div>
+                        <div class="form-group"><label>Chat IDs (comma separated)</label><input type="text" id="telegramChatIds"></div>
+                        <div class="form-group"><label>Message</label><textarea id="telegramMessage"></textarea></div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="section" id="tistory">
+                <div class="top-bar"><h1>Tistory Posts</h1></div>
+                <div class="card">
+                    <div class="card-header"><h3>Create Post</h3></div>
+                    <form id="tistoryForm">
+                        <div class="form-group"><label>Title</label><input type="text" id="tistoryTitle" required></div>
+                        <div class="form-group"><label>Content</label><textarea id="tistoryContent" style="min-height:250px;"></textarea></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Tags</label><input type="text" id="tistoryTags"></div>
+                            <div class="form-group"><label>Visibility</label><select id="tistoryVisibility"><option value="0">Private</option><option value="3">Public</option></select></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Publish</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Templates</h3></div>
+                    <div class="template-grid">
+                        <div class="template-card" onclick="loadTistoryTemplate('ai')"><h4>AI Trading</h4><p>AI trading intro</p></div>
+                        <div class="template-card" onclick="loadTistoryTemplate('blockchain')"><h4>Blockchain</h4><p>Blockchain services</p></div>
+                        <div class="template-card" onclick="loadTistoryTemplate('stock')"><h4>Stock</h4><p>Stock solutions</p></div>
+                        <div class="template-card" onclick="loadTistoryTemplate('company')"><h4>Company</h4><p>Company intro</p></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section" id="settings">
+                <div class="top-bar"><h1>Settings</h1></div>
+                <div class="card">
+                    <div class="card-header"><h3>Telegram Config</h3></div>
+                    <div class="form-group"><div class="toggle-container"><label class="toggle"><input type="checkbox" id="telegramEnabled"><span class="toggle-slider"></span></label><span>Enable Notifications</span></div></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Bot Token</label><input type="text" id="telegramBotToken"></div>
+                        <div class="form-group"><label>Chat ID</label><input type="text" id="telegramChatId"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Tistory Config</h3></div>
+                    <div class="form-group"><div class="toggle-container"><label class="toggle"><input type="checkbox" id="tistoryEnabled"><span class="toggle-slider"></span></label><span>Enable Integration</span></div></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Access Token</label><input type="text" id="tistoryAccessToken"></div>
+                        <div class="form-group"><label>Blog Name</label><input type="text" id="tistoryBlogName"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Change Password</h3></div>
+                    <form id="passwordForm">
+                        <div class="form-row">
+                            <div class="form-group"><label>Current</label><input type="password" id="currentPassword" required></div>
+                            <div class="form-group"><label>New</label><input type="password" id="newPassword" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Change</button>
+                    </form>
+                </div>
+                <button class="btn btn-primary" onclick="saveConfig()">Save All Settings</button>
+            </div>
+        </main>
+    </div>
+    
+    <div class="modal" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Inquiry Details</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="updateStatus('completed')">Mark Completed</button></div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        let inquiries = [], config = {}, currentInquiry = null;
+        
+        const telegramTemplates = {
+            promo: '🚀 INDL Special Promotion\n\nAI Trading System - Limited Offer!\n\n✅ 24/7 Automated Trading\n✅ Advanced Risk Management\n\n📞 contact@indl.co.kr',
+            news: '📢 INDL News Update\n\n🔹 New AI algorithm released\n🔹 Enhanced blockchain integration',
+            event: '🎉 INDL Event\n\nJoin our upcoming webinar!\n\n📅 Date: TBD',
+            custom: ''
+        };
+        
+        const tistoryTemplates = {
+            ai: { title: 'AI Trading System', content: '<h2>AI Trading</h2><p>INDL AI trading system uses cutting-edge ML algorithms.</p>', tags: 'AI,Trading' },
+            blockchain: { title: 'Blockchain Development', content: '<h2>Blockchain Services</h2><p>Comprehensive blockchain development services.</p>', tags: 'Blockchain,Crypto' },
+            stock: { title: 'Stock Trading Solutions', content: '<h2>Stock Solutions</h2><p>Professional stock trading solutions.</p>', tags: 'Stock,Trading' },
+            company: { title: 'About INDL', content: '<h2>INDL</h2><p>Leading FinTech company.</p>', tags: 'INDL,FinTech' }
+        };
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: document.getElementById('loginUsername').value, password: document.getElementById('loginPassword').value }) });
+                const result = await res.json();
+                if (result.success) { document.getElementById('loginPage').style.display = 'none'; document.getElementById('adminLayout').style.display = 'block'; loadInquiries(); loadConfig(); }
+                else showToast('Invalid credentials', 'error');
+            } catch (e) { showToast('Login failed', 'error'); }
+        });
+        
+        function logout() { document.getElementById('loginPage').style.display = 'flex'; document.getElementById('adminLayout').style.display = 'none'; }
+        
+        document.querySelectorAll('.menu-item[data-section]').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(item.dataset.section).classList.add('active');
+            });
+        });
+        
+        async function loadInquiries() {
+            try {
+                const res = await fetch('/api/inquiries');
+                inquiries = await res.json();
+                const today = new Date().toDateString();
+                document.getElementById('statTotal').textContent = inquiries.length;
+                document.getElementById('statPending').textContent = inquiries.filter(i => i.status === 'pending').length;
+                document.getElementById('statCompleted').textContent = inquiries.filter(i => i.status === 'completed').length;
+                document.getElementById('statToday').textContent = inquiries.filter(i => new Date(i.createdAt).toDateString() === today).length;
+                renderInquiries();
+            } catch (e) { showToast('Failed to load', 'error'); }
+        }
+        
+        function renderInquiries() {
+            document.getElementById('recentInquiries').innerHTML = inquiries.slice(0, 5).map(i => `<tr><td>${new Date(i.createdAt).toLocaleDateString('ko-KR')}</td><td>${i.name}</td><td>${i.service}</td><td><span class="status-badge status-${i.status}">${i.status}</span></td><td><div class="action-btns"><button class="action-btn view" onclick="viewInquiry(${i.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="action-btn delete" onclick="deleteInquiry(${i.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td></tr>`).join('');
+            document.getElementById('allInquiries').innerHTML = inquiries.map(i => `<tr><td>${new Date(i.createdAt).toLocaleDateString('ko-KR')}</td><td>${i.name}</td><td>${i.email}</td><td>${i.phone}</td><td>${i.service}</td><td><span class="status-badge status-${i.status}">${i.status}</span></td><td><div class="action-btns"><button class="action-btn view" onclick="viewInquiry(${i.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="action-btn delete" onclick="deleteInquiry(${i.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td></tr>`).join('');
+        }
+        
+        function viewInquiry(id) {
+            currentInquiry = inquiries.find(i => i.id === id);
+            if (!currentInquiry) return;
+            document.getElementById('modalBody').innerHTML = `<p><strong>Name:</strong> ${currentInquiry.name}</p><p><strong>Email:</strong> ${currentInquiry.email}</p><p><strong>Phone:</strong> ${currentInquiry.phone}</p><p><strong>Company:</strong> ${currentInquiry.company || '-'}</p><p><strong>Service:</strong> ${currentInquiry.service}</p><p><strong>Message:</strong></p><div style="background:#f5f5f5;padding:1rem;border-radius:8px;">${currentInquiry.message}</div><p><strong>Status:</strong> <span class="status-badge status-${currentInquiry.status}">${currentInquiry.status}</span></p>`;
+            document.getElementById('viewModal').classList.add('show');
+        }
+        
+        function closeModal() { document.getElementById('viewModal').classList.remove('show'); currentInquiry = null; }
+        
+        async function updateStatus(status) {
+            if (!currentInquiry) return;
+            try { await fetch(`/api/inquiries/${currentInquiry.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) }); showToast('Updated', 'success'); closeModal(); loadInquiries(); }
+            catch (e) { showToast('Failed', 'error'); }
+        }
+        
+        async function deleteInquiry(id) {
+            if (!confirm('Delete?')) return;
+            try { await fetch(`/api/inquiries/${id}`, { method: 'DELETE' }); showToast('Deleted', 'success'); loadInquiries(); }
+            catch (e) { showToast('Failed', 'error'); }
+        }
+        
+        async function loadConfig() {
+            try {
+                const res = await fetch('/api/config');
+                config = await res.json();
+                document.getElementById('telegramEnabled').checked = config.telegram?.enabled || false;
+                document.getElementById('telegramBotToken').value = config.telegram?.botToken || '';
+                document.getElementById('telegramChatId').value = config.telegram?.chatId || '';
+                document.getElementById('tistoryEnabled').checked = config.tistory?.enabled || false;
+                document.getElementById('tistoryAccessToken').value = config.tistory?.accessToken || '';
+                document.getElementById('tistoryBlogName').value = config.tistory?.blogName || '';
+            } catch (e) {}
+        }
+        
+        async function saveConfig() {
+            config = { telegram: { enabled: document.getElementById('telegramEnabled').checked, botToken: document.getElementById('telegramBotToken').value, chatId: document.getElementById('telegramChatId').value }, tistory: { enabled: document.getElementById('tistoryEnabled').checked, accessToken: document.getElementById('tistoryAccessToken').value, blogName: document.getElementById('tistoryBlogName').value } };
+            try { await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(config) }); showToast('Saved', 'success'); }
+            catch (e) { showToast('Failed', 'error'); }
+        }
+        
+        document.querySelectorAll('.template-card[data-template]').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.template-card[data-template]').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                document.getElementById('telegramMessage').value = telegramTemplates[card.dataset.template];
+            });
+        });
+        
+        document.getElementById('telegramForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch('/api/telegram/send-ad', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: document.getElementById('telegramMessage').value, chatIds: document.getElementById('telegramChatIds').value }) });
+                const result = await res.json();
+                showToast(result.success ? 'Sent' : result.message, result.success ? 'success' : 'error');
+            } catch (e) { showToast('Failed', 'error'); }
+        });
+        
+        function loadTistoryTemplate(type) {
+            const t = tistoryTemplates[type];
+            if (t) { document.getElementById('tistoryTitle').value = t.title; document.getElementById('tistoryContent').value = t.content; document.getElementById('tistoryTags').value = t.tags; }
+        }
+        
+        document.getElementById('tistoryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch('/api/tistory/post', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: document.getElementById('tistoryTitle').value, content: document.getElementById('tistoryContent').value, tag: document.getElementById('tistoryTags').value, visibility: document.getElementById('tistoryVisibility').value }) });
+                const result = await res.json();
+                if (result.success) { showToast('Published', 'success'); document.getElementById('tistoryForm').reset(); }
+                else showToast(result.message, 'error');
+            } catch (e) { showToast('Failed', 'error'); }
+        });
+        
+        document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch('/api/admin/change-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentPassword: document.getElementById('currentPassword').value, newPassword: document.getElementById('newPassword').value }) });
+                const result = await res.json();
+                if (result.success) { showToast('Changed', 'success'); document.getElementById('passwordForm').reset(); }
+                else showToast(result.message, 'error');
+            } catch (e) { showToast('Failed', 'error'); }
+        });
+        
+        function showToast(msg, type = 'success') { const t = document.getElementById('toast'); t.textContent = msg; t.className = `toast ${type} show`; setTimeout(() => t.classList.remove('show'), 3000); }
+    </script>
+</body>
+</html>

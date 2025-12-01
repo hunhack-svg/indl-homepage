@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - INDL</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+    <div class="page-transition">
+        <div class="logo-text">INDL</div>
+    </div>
+    
+    <header>
+        <nav>
+            <a href="index.html" class="logo">IN<span>DL</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+    
+    <section class="page-header">
+        <h1>Contact <span>Us</span></h1>
+        <p>프로젝트에 대해 문의해 주세요</p>
+    </section>
+    
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>주식회사 인들과 함께<br>새로운 가능성을 열어보세요</h3>
+                    <p>AI 트레이딩 시스템 구축, 블록체인 프로젝트 개발, 주식 자동매매 솔루션 등 금융 기술 분야의 모든 문의사항을 환영합니다. 전문 컨설턴트가 빠르게 연락드리겠습니다.</p>
+                    <ul class="contact-details">
+                        <li>
+                            <div class="icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Address</h4>
+                                <span>경기도 안양시 동안구 엘에스로 136 710호</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <span>contact@indl.co.kr</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <span>02-1234-5678</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <span>평일 09:00 - 18:00</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <form class="contact-form reveal" id="inquiryForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">이름 *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">이메일 *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">연락처 *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">회사명</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">관심 서비스 *</label>
+                        <select id="service" name="service" required>
+                            <option value="">선택해주세요</option>
+                            <option value="AI 트레이딩 시스템">AI 트레이딩 시스템</option>
+                            <option value="블록체인/코인 개발">블록체인/코인 개발</option>
+                            <option value="주식 트레이딩 솔루션">주식 트레이딩 솔루션</option>
+                            <option value="기타 문의">기타 문의</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">문의 내용 *</label>
+                        <textarea id="message" name="message" placeholder="프로젝트에 대해 자세히 설명해 주세요" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">문의하기</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>자주 묻는 질문</h2>
+                <p>FAQ</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        서비스 이용 비용은 어떻게 되나요?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>서비스 비용은 프로젝트의 규모와 요구사항에 따라 달라집니다. 상담을 통해 정확한 견적을 제공해 드리며, 초기 상담은 무료로 진행됩니다. AI 트레이딩 시스템의 경우 월 구독 형태로, 블록체인 개발은 프로젝트 단위로 진행됩니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        프로젝트 진행 기간은 얼마나 걸리나요?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>프로젝트의 복잡도에 따라 다르지만, 일반적으로 AI 트레이딩 시스템 구축은 2-4주, 블록체인/토큰 개발은 4-8주, 주식 솔루션 맞춤 개발은 3-6주 정도 소요됩니다. 정확한 일정은 상담 후 안내드립니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        기술 지원은 어떻게 받을 수 있나요?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>모든 서비스에 대해 24시간 기술 지원을 제공합니다. 이메일, 전화, 텔레그램을 통해 신속하게 문의하실 수 있으며, 긴급 상황 시 즉시 대응팀이 연락드립니다. 정기적인 시스템 점검과 업데이트도 지원합니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        보안은 어떻게 보장되나요?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>INDL은 금융 등급의 보안 시스템을 운영합니다. 256-bit SSL/TLS 암호화, 다중 인증(MFA), 콜드 월렛 자산 보관 등 최고 수준의 보안 기술을 적용합니다. 정기적인 보안 감사와 침투 테스트를 통해 시스템의 안전성을 검증합니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        해외 거래소도 연동 가능한가요?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>네, 국내외 주요 거래소를 모두 지원합니다. 바이낸스, 업비트, 빗썸, 코인원 등 주요 암호화폐 거래소와 국내 증권사 HTS/MTS 연동이 가능합니다. 필요시 추가 거래소 연동도 개발해 드립니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>IN<span>DL</span></h3>
+                <p>주식회사 인들은 AI와 블록체인 기술을 통해 금융의 미래를 선도합니다.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">회사 소개</a></li>
+                    <li><a href="services.html">서비스</a></li>
+                    <li><a href="technology.html">기술</a></li>
+                    <li><a href="contact.html">문의하기</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html#ai-trading">AI 트레이딩</a></li>
+                    <li><a href="services.html#blockchain">코인 개발</a></li>
+                    <li><a href="services.html#stock">주식 솔루션</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li>경기도 안양시 동안구 엘에스로 136 710호</li>
+                    <li>contact@indl.co.kr</li>
+                    <li>02-1234-5678</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 INDL Inc. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script src="js/common.js"></script>
+    <script>
+        // Form Submission
+        document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('.submit-btn');
+            btn.disabled = true;
+            btn.textContent = '전송 중...';
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                company: document.getElementById('company').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+            
+            try {
+                const response = await fetch('/api/inquiries', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showToast('문의가 성공적으로 접수되었습니다.', 'success');
+                    e.target.reset();
+                } else {
+                    showToast('문의 접수에 실패했습니다.', 'error');
+                }
+            } catch (error) {
+                showToast('서버 오류가 발생했습니다.', 'error');
+            }
+            
+            btn.disabled = false;
+            btn.textContent = '문의하기';
+        });
+    </script>
+</body>
+</html>
